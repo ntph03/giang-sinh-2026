@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4e9d8">
+  <meta name="theme-color" content="#fff4e5">
   <meta name="description" content="A Christmas card for Cô Yến and her family, from Natalie.">
   <title>Merry Christmas · For Cô Yến</title>
   <style>
     :root {
       color-scheme: light;
-      --gold: #785526;
+      --gold: #8c6328;
       --ink: #45352c;
       font-family: Georgia, "Times New Roman", serif;
     }
@@ -19,7 +19,7 @@
       margin: 0;
       min-block-size: 100vh;
       min-block-size: 100svh;
-      background: radial-gradient(ellipse at 62% 17%, #fff8e9, #f3e8d7 52%, #e7d6be);
+      background: radial-gradient(ellipse at 62% 17%, #fffdf3, #fff1df 52%, #f6e2d7);
       color: var(--ink);
       overflow-x: hidden;
     }
@@ -50,7 +50,7 @@
       position: relative;
       perspective: 1500px;
       isolation: isolate;
-      filter: drop-shadow(0 18px 22px #70564037);
+      filter: drop-shadow(0 12px 24px #a4674930);
     }
     .leaf {
       position: relative;
@@ -73,7 +73,7 @@
       background:
         linear-gradient(90deg, #a1794f45 0, #e1cba32b 2%, #fffaf3ce 3%, transparent 4.2%),
         repeating-linear-gradient(37deg, #ac89610a 0 1px, transparent 1px 4px),
-        radial-gradient(ellipse at 48% 22%, #fffdf6, #fcf4e5 62%, #efdfc5);
+        radial-gradient(ellipse at 48% 22%, #fffefa, #fff9ed 62%, #f7e8ce);
     }
     .cover::before, .cover::after, .letter::before {
       position: absolute;
@@ -106,7 +106,7 @@
       background: transparent;
       border-radius: 50%;
     }
-    .ornament img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+    .ornament img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; filter: saturate(1.34) contrast(.83) brightness(1.27); }
     .ornament:hover { filter: brightness(1.035); }
     @media (prefers-reduced-motion: no-preference) {
       body:not(.motion-off) .ornament.ringing img {
@@ -125,7 +125,7 @@
       font-size: clamp(3.5rem, 9.4vw, 4.65rem);
       line-height: 1.04;
       letter-spacing: -.065em;
-      color: #62353b;
+      color: #92364d;
       text-shadow: 0 1px 0 #fffdf8;
     }
     h1 em {
@@ -152,12 +152,12 @@
       border: 1px solid #865258;
       border-radius: 3px;
       color: #fffaf0;
-      background: linear-gradient(125deg, #78414a, #63313c);
+      background: linear-gradient(125deg, #ac4860, #933a53);
       box-shadow: 0 2px 6px #6841392b;
       font-size: 1rem;
       font-weight: 600;
     }
-    .open-button:hover { background: #582c37; }
+    .open-button:hover { background: #83394c; }
     .icon { width: 18px; height: 18px; flex: none; }
     .letter {
       display: flex;
@@ -169,7 +169,7 @@
       color: var(--ink);
       background:
         linear-gradient(90deg, #a2835220, transparent 5%, transparent 98%, #9b76431c),
-        radial-gradient(ellipse at 40% 25%, #fffcf4, #faf1dd 85%, #eee0c5);
+        radial-gradient(ellipse at 40% 25%, #fffdf7, #fff7e9 85%, #f8e8ce);
     }
     .letter::before { inset: 10px; border: 1px solid #bd9a576b; }
     .letter-top {
@@ -474,6 +474,18 @@
       context.restore();
     }
 
+    function softParticle(tint, luminous = false) {
+      const sprite = document.createElement('canvas');
+      sprite.width = sprite.height = 32;
+      const small = sprite.getContext('2d');
+      haze(small, 16, 16, 16, 16, tint, luminous ? .43 : 1);
+      if (luminous) haze(small, 16, 16, 7, 7, '255,251,229', .89);
+      return sprite;
+    }
+    const warmLamp = softParticle('255,207,124', true);
+    const freshSnow = softParticle('255,255,249');
+    const shadedSnow = softParticle('201,164,114');
+
     function mistyTree(x, y, h, rand) {
       const image = document.createElement('canvas');
       const w = h * .76, ph = h * 1.18;
@@ -495,9 +507,9 @@
         for (const side of [-1, 1]) {
           const len = spread * (.62 + rand() * .40);
           haze(g, centre + side * len * .34, high + len * .10,
-            len * .86, rise, '138,138,123', .18 + .04 * rand(), side * (.26 + rand() * .13));
+            len * .86, rise, '172,151,119', .18 + .04 * rand(), side * (.26 + rand() * .13));
           haze(g, centre + side * len * .46, high - rise * .19,
-            len * .79, rise * .62, '246,239,224', .28, side * .3);
+            len * .79, rise * .62, '255,251,237', .28, side * .3);
         }
       }
       const lamps = [];
@@ -522,16 +534,19 @@
       sky.setTransform(scale, 0, 0, scale, 0, 0);
       const rand = seeded(12242026);
       const fill = sky.createLinearGradient(0, 0, width * .14, height);
-      fill.addColorStop(0, '#f8efde');
-      fill.addColorStop(.54, '#faf3e7');
-      fill.addColorStop(.84, '#f0e5d5');
-      fill.addColorStop(1, '#e5dac8');
+      fill.addColorStop(0, '#fff4df');
+      fill.addColorStop(.54, '#fffbf3');
+      fill.addColorStop(.84, '#fff5e9');
+      fill.addColorStop(1, '#fff6ee');
       sky.fillStyle = fill;
       sky.fillRect(0, 0, width, height);
 
-      haze(sky, width * .82, height * .17, width * .47, height * .56, '255,253,242', .95);
-      haze(sky, width * .18, height * .87, width * .48, height * .19, '204,195,176', .29);
-      haze(sky, width * .74, height * .96, width * .56, height * .15, '255,249,237', .93);
+      haze(sky, width * .82, height * .17, width * .47, height * .56, '255,244,199', .87);
+      haze(sky, width * .18, height * .87, width * .48, height * .19, '255,198,173', .24);
+      haze(sky, width * .74, height * .96, width * .56, height * .15, '255,253,245', .96);
+
+      haze(sky, width * .76, height * .13, width * .26, height * .32, '255,255,247', .98);
+      haze(sky, width * .07, height * .34, width * .36, height * .44, '255,211,190', .18);
 
       const size = Math.min(height * .57, Math.max(172, width * .32));
       trees = [
@@ -553,20 +568,23 @@
         ctx.save();
         ctx.translate(tree.x, tree.y);
         ctx.rotate(.004 * Math.sin(t * .38 + tree.phase));
-        ctx.globalAlpha = .77;
+        ctx.globalAlpha = .66;
         ctx.drawImage(tree.image, -tree.w / 2, -tree.ph, tree.w, tree.ph);
         for (const lamp of tree.lamps) {
           const pulse = .77 + .14 * Math.sin(t * .65 + lamp.phase);
-          haze(ctx, lamp.x, lamp.y, lamp.radius * 2, lamp.radius * 2, '245,213,156', .43 * pulse);
-          haze(ctx, lamp.x, lamp.y, lamp.radius, lamp.radius, '255,251,229', .89 * pulse);
+          const r = lamp.radius * 2;
+          ctx.globalAlpha = .77 * pulse;
+          ctx.drawImage(warmLamp, lamp.x - r, lamp.y - r, 2 * r, 2 * r);
         }
         ctx.restore();
       }
       for (const f of flakes) {
         const x = ((f.x + t * f.drift * .4 + 6 * Math.sin(t * .22 + f.phase)) % (width + 14) + width + 14) % (width + 14) - 7;
         const y = (f.y + t * f.velocity) % (height + 8) - 4;
-        const colour = f.radius > 1.18 ? '255,255,249' : '184,163,125';
-        haze(ctx, x, y, f.radius * 1.26, f.radius, colour, f.alpha);
+        const particle = f.radius > 1.18 ? freshSnow : shadedSnow;
+        const rx = f.radius * 1.26;
+        ctx.globalAlpha = f.alpha;
+        ctx.drawImage(particle, x - rx, y - f.radius, rx * 2, f.radius * 2);
       }
       ctx.globalAlpha = 1;
     }
